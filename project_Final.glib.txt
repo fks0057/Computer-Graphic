@@ -1,0 +1,119 @@
+##OpenGL GLIB
+
+Perspective 70
+LookAt  0 0.6 4.5  0 0 0  0 1 0
+Vertex texture.vert
+Fragment texture.frag
+Program Texture  TexUnit 6
+
+Texture2D  6  DaylightBox_Right.bmp
+QuadYZ 10. 10. 10 10
+
+Texture2D  6  DaylightBox_Left.bmp
+QuadYZ -10. 10. 10 10
+
+Texture2D  6  DaylightBox_Top.bmp
+QuadXZ 10. 10. 10 10
+
+Texture2D  6  DaylightBox_Bottom.bmp
+QuadXZ -10. 10. 10 10
+
+Texture2D  6  DaylightBox_Front.bmp
+QuadXY 10. 10. 10 10
+
+Texture2D  6  DaylightBox_Back.bmp
+QuadXY -10. 10. 10 10
+
+
+CubeMap 6 DaylightBox_Right.bmp DaylightBox_Left.bmp  DaylightBox_Top.bmp DaylightBox_Bottom.bmp   DaylightBox_Front.bmp DaylightBox_Back.bmp
+CubeMap 7 DaylightBox_Right.bmp DaylightBox_Left.bmp  DaylightBox_Top.bmp DaylightBox_Bottom.bmp   DaylightBox_Front.bmp DaylightBox_Back.bmp
+
+Vertex		water.vert
+Fragment	water.frag
+Program    	water				\
+           	uReflectUnit 6             	\
+           	uRefractUnit 7             	\
+		uMix <0. 0. 1.>			\
+        	uNoiseAmp <0. 0. 5.>		\
+        	uNoiseFreq <0.0 0.1 0.5>	\
+		uWhiteMix 0.2			\
+		uEta 1.4
+
+pushmatrix
+
+#Scale -0.1
+Translate 0. 0. 0.
+
+QuadXZ 0. 2. 128 128
+
+popmatrix
+
+
+
+#another shaders
+
+
+
+Vertex noiseterrain.vert
+Fragment noiseterrain.frag
+Program    	terrain				\
+uNoiseAmp <0. 0. 5.> \
+	uNoiseFreq <0.1 0.2 0.5> \
+	uDelta 0.1 \
+	uBiasx <-2. 0. 2.> \
+	uBiasy <-2. 0. 2.> \
+	uBiasz <0. 0.1 1.> \
+	uLevel1 <0.1 0.2 0.8> \
+	uLevel2 <0.4 0.6 1.0> \
+	uTol <0. 0.2 01.0> \
+	uKa <0. 0.1 1.0> \
+	uKd <0. 0.6 1.0> \
+	uKs <0. 0.3 1.0> \
+	uShininess <3. 10. 200.> \
+	uLightX <-20. 0. 20.> \
+	uLightY <-20. 0. 20.> \
+	uLightZ <5. 10. 20.> \
+	uSpecularColor {1. 1. 1. 1.}
+
+	pushmatrix
+
+	Translate 0. -0.1 0.
+	Rotate 90 -1. 0. 0. 
+	
+	QuadXY -0.2 2. 1000 1000
+
+	popmatrix
+
+
+	#Lens
+	Vertex lens.vert
+	Fragment lens.frag
+	Program Lens					\
+		uCubeMap 7			\
+		uR1 <-4. -4. 20.>			\
+		uR2 <-5. -5. 20.>\
+		uAlpha <0.00000001 0.8. 0.99999999>
+		
+
+	pushmatrix
+
+	Translate 0. .5 3.
+	#Rotate 90 -1. 0. 0. 
+	
+	DiskXY -0.2 .55 1000 1000
+
+	DiskXY 0.6 .55 1000 1000
+	
+	popmatrix
+
+	#telescope shell
+	Vertex shell.vert
+	Fragment shell.frag
+	Program    	telescope shell				\
+		uKa <0. 0.1 1.0> \
+	uKd <0. 0.6 1.0> \
+	uKs <0. 0.3 1.0> \
+	uShininess <3. 10. 200.>
+
+	Translate 0. 0. 1.
+Obj telescopeshell.obj
